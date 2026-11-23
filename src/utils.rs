@@ -11,7 +11,6 @@ pub fn mode_to_labels(mode: Mode) -> Vec<&'static str> {
         Mode::Imu => {
             vec!["gyr(x)", "gyr(y)", "gyr(z)", "acc(x)", "acc(y)", "acc(z)"]
         }
-        Mode::Baro => vec!["altitude (m)"],
         Mode::Rc => vec![
             "Roll",
             "Pitch",
