@@ -14,10 +14,8 @@ pub fn mode_to_labels(mode: Mode) -> Vec<&'static str> {
         Mode::Rc => vec![
             "Roll",
             "Pitch",
-            "Throttle",
             "Yaw",
-            "Kp Gain",
-            "Kd Gain",
+            "Throttle",
             "Arming",
             "Bbox Record",
             "Bbox Flush",
