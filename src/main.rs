@@ -1,5 +1,5 @@
 use crossbeam_channel::{Receiver, Sender, bounded};
-use drone_consts::telemetry::{Command, Mode};
+use drone_consts::telemetry::{Command, Mode, TELE_MAX_VALUES};
 use eframe::egui;
 use egui::{CentralPanel, Color32, FontId, Panel, ScrollArea, Ui, ViewportBuilder};
 use egui_plot::{HoverPosition, Legend, Line, Plot};
@@ -150,7 +150,7 @@ impl PlotterApp {
             DataSeries {
                 data: AllocRingBuffer::new(MAX_HISTORY_LEN),
             };
-            io::TELE_MAX_VALUES as usize
+            TELE_MAX_VALUES
         ];
     }
 
@@ -192,7 +192,7 @@ impl PlotterApp {
             self.stats.frame_count += 1;
             self.stats.frames_since_update += 1;
 
-            let vals = new_data.values.len().min(io::TELE_MAX_VALUES as usize);
+            let vals = new_data.values.len().min(TELE_MAX_VALUES);
             if vals > 0 {
                 for (i, &new_val) in new_data.values.iter().take(vals).enumerate() {
                     self.data_history[i]

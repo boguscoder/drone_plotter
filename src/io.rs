@@ -1,5 +1,5 @@
 use crossbeam_channel::{Receiver, Sender};
-use drone_consts::telemetry::{Command, Mode};
+use drone_consts::telemetry::{Command, Mode, TELE_FRAME_SIZE, TELE_MAX_VALUES};
 use serialport::{DataBits, FlowControl, Parity, SerialPort, StopBits};
 use std::io::{BufRead, BufReader, Write};
 use std::time::Duration;
@@ -10,8 +10,6 @@ const IN_PORT_PATH: &str = "/dev/tty.usbmodem0xBABECAFE1";
 const OUT_PORT_PATH: &str = "/dev/tty.usbmodem0xBABECAFE3";
 
 const BAUD_RATE: u32 = 115200;
-pub const TELE_MAX_VALUES: u8 = 9;
-const TELE_FRAME_SIZE: usize = 2 + (TELE_MAX_VALUES as usize * 4);
 
 fn open_serial_port(port_path: &str) -> serialport::Result<Box<dyn SerialPort>> {
     serialport::new(port_path, BAUD_RATE)
@@ -102,7 +100,7 @@ pub fn start_input_threads<F>(
                                         }
                                     }
                                     1 => {
-                                        if b > 0 && b <= TELE_MAX_VALUES {
+                                        if (b as usize) > 0 && (b as usize) <= TELE_MAX_VALUES {
                                             frame[1] = b;
                                             pos = 2;
                                             state = 2;
